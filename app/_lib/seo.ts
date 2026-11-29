@@ -4,9 +4,9 @@ import { blogCategories, blogPosts } from '@/app/_data/blog';
 import { blogPreviewPaths } from '@/app/_data/blog-preview';
 
 export const siteName = company.name;
-export const siteTitle = '葉山・湘南のシステム開発・AI活用 | 合同会社YottaByte';
+export const siteTitle = '合同会社YottaByte | システム開発・業務改善・AI活用';
 export const siteDescription =
-  '葉山・湘南を拠点とするIT企業、合同会社YottaByte。Webシステム開発、kintone・APIによる業務改善・自動化、生成AI・LLM活用を、構想の整理から設計・実装・運用まで支援します。全国からご相談・ご依頼を承ります。';
+  '合同会社YottaByteは、システム開発、業務改善・自動化、AI・LLM活用、技術設計を通じて事業の課題解決を支援します。';
 
 const pages: Record<string, { title: string; description: string }> = {
   company: {
