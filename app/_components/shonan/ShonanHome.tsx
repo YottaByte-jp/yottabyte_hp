@@ -37,13 +37,13 @@ export default function ShonanHome() {
             <span data-intro-heading>頼れる技術であるために</span>
           </h2>
           <p>
-            ITは、ただ新しい技術を取り入れたり、
+            合同会社YottaByteは、
             <br />
-            システムをつくるだけではありません。
+            システム開発、業務改善・自動化、
             <br />
-            本当に大切なのは、その事業で働く人たちの
+            AI・LLM活用、技術設計を通じて、
             <br />
-            目線に立って、日々の仕事を理解すること。
+            事業の課題解決を支援するIT企業です。
             <br />
             YottaByteは、状況や課題を一緒に整理し、
             <br />
