@@ -126,6 +126,14 @@ type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    id: 'note-launch',
+    date: '2026.11.30',
+    category: 'news',
+    title: '公式noteを開設しました',
+    body: 'このたび、合同会社YottaByteの公式noteを開設しました。ホームページのブログでお届けしているシステム開発、AI活用、業務改善・自動化、HP制作などの記事を、noteでも発信していきます。葉山・湘南を拠点とするIT企業として、日々の仕事や事業に役立つヒントをわかりやすくお届けします。ぜひご覧いただき、フォローしていただけるとうれしいです。',
+    link: { href: 'https://note.com/yottabyte_llc', label: '公式noteを見る' },
+  },
+  {
     id: 'blog-launch',
     date: '2026.11.23',
     category: 'news',
