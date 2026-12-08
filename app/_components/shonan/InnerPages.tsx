@@ -437,7 +437,7 @@ function Company() {
               src={photos.portrait}
               alt={`合同会社YottaByte 代表 ${company.representative}`}
               width={1200}
-              height={1804}
+              height={1600}
               sizes="(max-width:967px) 75vw, 32vw"
             />
           </div>

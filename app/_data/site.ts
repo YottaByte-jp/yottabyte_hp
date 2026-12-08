@@ -19,7 +19,7 @@ export const socialLinks = [
 
 export const photos = {
   coast: '/images/shonan-hayama.webp',
-  portrait: '/images/company-message.webp',
+  portrait: '/images/company-message-20261208.webp',
   companyOffice: '/generated/08-shonan-company-office.webp',
   companyCoast: '/images/shonan-morito.webp',
   companyLandscape: '/images/shonan-tateishi.webp',
