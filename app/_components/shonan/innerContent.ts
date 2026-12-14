@@ -1,4 +1,4 @@
-import { cases, news, services, websiteService } from '@/app/_data/site';
+import { cases, caseCategories, news, services, websiteService } from '@/app/_data/site';
 import { blogCategories, blogPosts } from '@/app/_data/blog';
 
 export type ServiceId = 'development' | 'website' | 'automation' | 'ai' | 'mobile';
@@ -172,7 +172,7 @@ export const innerPaths = [
   'privacypolicy',
   '404',
   ...innerServices.map((s) => `service/${s.id}`),
-  ...services.map((s) => `case/category/${s.id}`),
+  ...caseCategories.map((s) => `case/category/${s.id}`),
   ...cases.map((c) => `case/${c.id}`),
   ...blogPosts.map((post) => `blog/${post.slug}`),
   ...blogCategories

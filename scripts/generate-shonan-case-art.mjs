@@ -409,6 +409,54 @@ const projects = [
   },
 ];
 
+projects.push({
+  id: 'neo-website',
+  caption: '横須賀の企業の、ホームページ。',
+  desc: '街並みを伝える企業サイトとスマートフォンの画面を、制作する人物とともに細い線と淡い色で描いたイメージ。',
+  scene:
+    browser(
+      205,
+      108,
+      550,
+      324,
+      text(24, 72, 'Neo', 24, ink, 700) +
+        path('M345 61h35m14 0h35m14 0h35', 'none', muted, 2) +
+        rect(445, 78, 80, 21, blue, 10) +
+        rect(24, 103, 502, 130, blue, 5) +
+        path('M25 194c66-37 93-17 149-33s105-26 165-3 114-2 187-25v99H25Z', mint) +
+        rect(46, 157, 66, 76, paper, 0) +
+        rect(119, 142, 79, 91, '#e5eedf', 0) +
+        rect(207, 174, 50, 59, paper, 0) +
+        path(
+          'M59 172h10m12 0h10m-32 17h10m12 0h10M134 159h12m14 0h20m-46 19h12m14 0h20m-46 19h12m14 0h20M221 189h21m-21 16h21',
+          'none',
+          muted,
+          2,
+        ) +
+        path('M293 139h181m-181 18h151m-151 40h114', 'none', ink, 3) +
+        [0, 1, 2]
+          .map(
+            (i) =>
+              rect(24 + i * 170, 251, 158, 46, [mint, '#f3dfb3', '#e6eedb'][i], 5) +
+              path('M' + (39 + i * 170) + ' 267h97m-97 14h65', 'none', muted, 2),
+          )
+          .join(''),
+      'CORPORATE WEBSITE',
+    ) +
+    group(
+      rect(7, 7, 118, 210, mint, 16) +
+        rect(0, 0, 118, 210, paper, 16) +
+        path('M38 14h42', 'none', ink, 2.5) +
+        rect(12, 34, 94, 84, blue, 3) +
+        path('M12 96c23-19 40-7 58-18s24-13 36-4v44H12Z', mint) +
+        path('M24 141h69m-69 13h57m-57 13h65', 'none', muted, 2) +
+        rect(23, 180, 72, 13, coral, 5),
+      'translate(690 292) rotate(4)',
+    ) +
+    placeSymbol('maker', 51, 305, 218, 233) +
+    placeSymbol('plant', 805, 405, 54, 74),
+});
+
 mkdirSync(output, { recursive: true });
 for (const [index, project] of projects.entries()) {
   const svg =

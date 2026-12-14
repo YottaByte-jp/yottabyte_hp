@@ -1,4 +1,4 @@
-import { cases, company, news, newsCategories, services } from '@/app/_data/site';
+import { cases, caseCategories, company, news, newsCategories } from '@/app/_data/site';
 import { innerPageInfo, innerServices } from '@/app/_components/shonan/innerContent';
 import { blogCategories, blogPosts } from '@/app/_data/blog';
 import { blogPreviewPaths } from '@/app/_data/blog-preview';
@@ -24,10 +24,15 @@ const pages: Record<string, { title: string; description: string }> = {
     description:
       '葉山・湘南のYottaByteが、業務改善・自動化を支援。転記・集計・情報の分散を見直し、kintoneやAPI連携、業務システム開発で使い続けられる仕組みをつくります。',
   },
-  case: {
-    title: 'システム開発・業務改善・AI活用の対応事例',
+  'service/website': {
+    title: '湘南・葉山・横須賀のホームページ制作',
     description:
-      'Webサービス、決済、kintone・会計API連携、データ可視化、生成AI、API保守の開発事例。案件ごとの取り組み、担当範囲、使用技術をご紹介します。',
+      '葉山を拠点とする合同会社YottaByteのホームページ制作。情報の整理、構成・デザイン、実装、スマートフォン対応、公開後の更新・改善をご相談いただけます。横須賀市の株式会社Neoの制作事例もご紹介しています。',
+  },
+  case: {
+    title: 'ホームページ制作・システム開発・業務改善の対応事例',
+    description:
+      '横須賀市の株式会社Neoのホームページ制作をはじめ、Webサービス、決済、業務改善・自動化、生成AIの対応事例。実際の画面や案件ごとの取り組み、対応範囲をご紹介します。',
   },
   news: {
     title: 'お知らせ',
@@ -89,10 +94,10 @@ export function getPageSeo(path: string) {
     };
   }
   if (path.startsWith('case/category/')) {
-    const service = services.find((item) => item.id === path.split('/')[2]);
+    const service = caseCategories.find((item) => item.id === path.split('/')[2]);
     return {
       title: `${service?.title ?? 'サービス'}の対応事例`,
-      description: `${service?.title ?? 'サービス'}の開発・改善事例。案件ごとの取り組みと担当範囲、使用技術をご紹介します。`,
+      description: `${service?.title ?? 'サービス'}の対応事例。案件ごとの取り組みと対応範囲、使用技術をご紹介します。`,
     };
   }
   if (path.startsWith('news/category/')) {

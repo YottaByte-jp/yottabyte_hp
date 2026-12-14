@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { company, cases, news, services, faqs, photos } from '@/app/_data/site';
+import { company, cases, caseCategories, news, faqs, photos } from '@/app/_data/site';
 import { ContactForm } from '@/app/_components/Interactions';
 import Link from 'next/link';
 import { ActionLink, Arrow, Stand } from './ReferenceParts';
@@ -32,6 +32,10 @@ import {
   ObjectArt,
 } from './InnerParts';
 import styles from './inner.module.css';
+
+const orderedCases = [...cases].sort(
+  (a, b) => Number(b.id === 'neo-website') - Number(a.id === 'neo-website'),
+);
 
 function FAQSection() {
   return (
@@ -184,6 +188,7 @@ function ServiceOverview() {
 }
 
 function ServiceDetail({ service }: { service: InnerService }) {
+  const websiteCase = cases.find((item) => item.id === 'neo-website');
   const websiteTopics = [
     ['情報の整理', '事業の目的や、見てほしい人に伝える情報を整理します。'],
     ['構成・導線設計', '情報に迷わずたどり着けるページ構成と導線を考えます。'],
@@ -198,6 +203,53 @@ function ServiceDetail({ service }: { service: InnerService }) {
         <p>{service.description}</p>
       </Lead>
       <GreenLandscape>
+        {service.id === 'website' && websiteCase ? (
+          <section
+            className={`${styles.paper} ${styles.websiteWork}`}
+            aria-labelledby="website-work-title"
+            data-inner-section
+            data-inner-panel
+          >
+            <Link
+              href={`/case/${websiteCase.id}/`}
+              className={styles.websiteWorkImage}
+              aria-label="株式会社Neoのホームページ制作事例を見る"
+              data-inner-image
+            >
+              <Image
+                src={websiteCase.image}
+                alt={websiteCase.imageAlt}
+                width={1272}
+                height={812}
+                sizes="(max-width:967px) 85vw, 43vw"
+              />
+            </Link>
+            <div className={styles.websiteWorkCopy}>
+              <p className={styles.eyebrow} data-inner-copy>
+                WEBSITE WORK
+              </p>
+              <p className={styles.websiteWorkLocation} data-inner-copy>
+                神奈川県横須賀市
+              </p>
+              <h2 id="website-work-title" data-inner-frame>
+                株式会社Neoの
+                <br />
+                ホームページ制作
+              </h2>
+              <p data-inner-copy>
+                大規模修繕工事・建物調査診断・内装リフォームを行う、横須賀の企業のコーポレートサイトを制作しました。
+              </p>
+              <p data-inner-copy>
+                事業内容や会社情報を整理し、施工実績、採用情報、お問い合わせへ進める構成にしています。
+              </p>
+              <ActionLink
+                href={`/case/${websiteCase.id}/`}
+                text="Neoの制作事例を見る"
+                className={styles.websiteWorkAction}
+              />
+            </div>
+          </section>
+        ) : null}
         <section className={styles.paper} data-inner-section data-inner-panel>
           <div className={styles.serviceHeading}>
             <p className={styles.bubble} data-inner-bubble>
@@ -480,7 +532,7 @@ function Company() {
 }
 
 function CaseList({ category }: { category?: string }) {
-  const list = cases.filter((item) => !category || item.category === category);
+  const list = orderedCases.filter((item) => !category || item.category === category);
   return (
     <GreenLandscape>
       <section className={styles.caseSection} data-inner-section>
@@ -488,7 +540,7 @@ function CaseList({ category }: { category?: string }) {
           <Link href="/case/" aria-current={!category ? 'page' : undefined}>
             すべて
           </Link>
-          {services.map((service) => (
+          {caseCategories.map((service) => (
             <Link
               href={`/case/category/${service.id}/`}
               aria-current={category === service.id ? 'page' : undefined}
@@ -514,42 +566,80 @@ function CaseList({ category }: { category?: string }) {
 function CaseArticle({ id }: { id: string }) {
   const item = cases.find((item) => item.id === id);
   if (!item) return <Missing />;
-  const index = cases.indexOf(item);
+  const index = orderedCases.indexOf(item);
+  const hero = item.client ? { src: item.image, alt: item.imageAlt } : caseArtwork(item);
   return (
     <>
       <article className={styles.article} data-inner-section>
         <div className={styles.articleMeta} data-inner-copy>
           <span className={styles.badge}>
-            {services.find((s) => s.id === item.category)?.title}
+            {caseCategories.find((s) => s.id === item.category)?.title}
           </span>
-          <span>代表者のプロジェクト経験</span>
+          <span>{item.client ? item.client.location : '代表者のプロジェクト経験'}</span>
         </div>
         <h2 className={styles.articleTitle} data-inner-frame>
-          {item.title}
+          {item.titleLines
+            ? item.titleLines.map((line) => (
+                <span className={styles.caseTitleLine} key={line}>
+                  {line}
+                </span>
+              ))
+            : item.title}
         </h2>
         <figure data-inner-image>
           <Image
-            src={caseArtwork(item).src}
-            alt={caseArtwork(item).alt}
-            width={1440}
-            height={960}
+            src={hero.src}
+            alt={hero.alt}
+            width={item.client ? 1272 : 1440}
+            height={item.client ? 812 : 960}
             sizes="(max-width:967px) 90vw, 80vw"
           />
-          <figcaption>代表者のプロジェクト経験をもとにした紹介です。</figcaption>
+          {!item.client ? (
+            <figcaption>代表者のプロジェクト経験をもとにした紹介です。</figcaption>
+          ) : null}
         </figure>
         <div className={styles.articleBody}>
           <p data-inner-copy>{item.body}</p>
+          {item.client ? (
+            <dl className={styles.websiteProjectFacts} data-inner-copy>
+              <div>
+                <dt>企業名</dt>
+                <dd>{item.client.name}</dd>
+              </div>
+              <div>
+                <dt>所在地</dt>
+                <dd>{item.client.location}</dd>
+              </div>
+              <div>
+                <dt>公開サイト</dt>
+                <dd>
+                  <a href={item.client.website} target="_blank" rel="noopener noreferrer">
+                    {new URL(item.client.website).hostname}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          ) : null}
           {item.sections.map((section) => (
             <section data-inner-section key={section.title}>
               <FrameTitle>{section.title}</FrameTitle>
               <p data-inner-copy>{section.body}</p>
             </section>
           ))}
-          <figure className={styles.articleDiagram} data-inner-image>
-            <Image src={item.diagram} alt={item.diagramAlt} width={1200} height={600} unoptimized />
-          </figure>
+          {item.diagram ? (
+            <figure className={styles.articleDiagram} data-inner-image>
+              <Image
+                src={item.diagram}
+                alt={item.diagramAlt ?? ''}
+                width={1200}
+                height={600}
+                unoptimized
+              />
+            </figure>
+          ) : null}
           <section data-inner-section>
-            <FrameTitle>担当したこと</FrameTitle>
+            <FrameTitle>{item.client ? '制作内容' : '担当したこと'}</FrameTitle>
             <ul>
               {item.scope.map((scope) => (
                 <li data-inner-copy key={scope}>
@@ -558,9 +648,22 @@ function CaseArticle({ id }: { id: string }) {
               ))}
             </ul>
           </section>
+          {item.client ? (
+            <section className={styles.websiteProjectLinks} data-inner-section>
+              <ActionLink href="/service/website/" text="ホームページ制作について" />
+              <a
+                className={styles.textLink}
+                href={item.client.website}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                公開サイトを見る <span aria-hidden="true">↗</span>
+              </a>
+            </section>
+          ) : null}
           <section data-inner-section>
-            <FrameTitle>使用した技術</FrameTitle>
-            <ul className={styles.tagGrid}>
+            <FrameTitle>{item.client ? '使用した技術・サービス' : '使用した技術'}</FrameTitle>
+            <ul className={`${styles.tagGrid} ${item.client ? styles.websiteTechnologyGrid : ''}`}>
               {item.technologies.map((tech) => (
                 <li key={tech} data-inner-part>
                   {tech}
@@ -573,18 +676,18 @@ function CaseArticle({ id }: { id: string }) {
           <ActionLink href="/case/" text="対応事例一覧へ戻る" />
           <nav className={styles.articleNeighbours} aria-label="前後の事例">
             {index > 0 ? (
-              <Link href={`/case/${cases[index - 1].id}/`}>
+              <Link href={`/case/${orderedCases[index - 1].id}/`}>
                 ← 前の事例
                 <br />
-                {cases[index - 1].title}
+                {orderedCases[index - 1].title}
               </Link>
             ) : (
               <span />
             )}
-            {index < cases.length - 1 ? (
-              <Link href={`/case/${cases[index + 1].id}/`}>
+            {index < orderedCases.length - 1 ? (
+              <Link href={`/case/${orderedCases[index + 1].id}/`}>
                 次の事例 →<br />
-                {cases[index + 1].title}
+                {orderedCases[index + 1].title}
               </Link>
             ) : null}
           </nav>
@@ -653,7 +756,12 @@ function NewsArticle({ id }: { id: string }) {
             {item.title}
           </h2>
           <figure data-inner-image>
-            <Image src={photos.companyCoast} alt="湘南の海辺の風景" width={1200} height={800} />
+            <Image
+              src={item.heroImage?.src ?? photos.companyCoast}
+              alt={item.heroImage?.alt ?? '湘南の海辺の風景'}
+              width={item.heroImage?.width ?? 1200}
+              height={item.heroImage?.height ?? 800}
+            />
           </figure>
           <div className={styles.articleBody} data-inner-copy>
             <p>{item.body}</p>

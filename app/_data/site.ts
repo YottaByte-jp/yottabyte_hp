@@ -112,6 +112,7 @@ export const websiteService = {
 };
 
 export const cases = caseStudies;
+export const caseCategories = [...services, websiteService];
 
 export const newsCategories = [{ id: 'news', label: 'お知らせ' }];
 
@@ -122,9 +123,24 @@ type NewsItem = {
   title: string;
   body: string;
   link?: { href: string; label: string };
+  heroImage?: { src: string; alt: string; width: number; height: number };
 };
 
 export const news: NewsItem[] = [
+  {
+    id: 'neo-website-case',
+    date: '2026.12.14',
+    category: 'news',
+    title: '株式会社Neoのホームページ制作実績を公開しました',
+    body: '神奈川県横須賀市の株式会社Neoのホームページ制作について、対応事例に掲載しました。大規模修繕工事・建物調査診断・内装リフォームを行う同社の事業内容や会社情報を整理し、施工実績、採用情報、お問い合わせへ進めるコーポレートサイトを制作しています。事例ページでは、実際のサイト画面とあわせて、ページ構成や制作内容をご紹介しています。ぜひご覧ください。',
+    link: { href: '/case/neo-website/', label: 'Neoの制作事例を見る' },
+    heroImage: {
+      src: '/images/cases/neo-website-desktop.jpg',
+      alt: '株式会社Neoのコーポレートサイトのトップページ',
+      width: 1272,
+      height: 812,
+    },
+  },
   {
     id: 'note-launch',
     date: '2026.11.30',
@@ -176,7 +192,7 @@ export const routePaths = [
   '/privacypolicy',
   '/navigation',
   '/404',
-  ...services.map((s) => `/case/category/${s.id}`),
+  ...caseCategories.map((s) => `/case/category/${s.id}`),
   ...cases.map((c) => `/case/${c.id}`),
   ...(newsCategories.length > 1 ? newsCategories.map((c) => `/news/category/${c.id}`) : []),
   ...news.map((n) => `/news/${n.id}`),
