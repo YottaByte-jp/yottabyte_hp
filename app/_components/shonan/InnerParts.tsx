@@ -268,7 +268,9 @@ export function CaseCard({ item }: { item: CaseStudy }) {
               ? '業務改善\n自動化'
               : item.category === 'development'
                 ? 'システム\n開発'
-                : 'AI・LLM\n活用'}
+                : item.category === 'website'
+                  ? 'HP\n制作'
+                  : 'AI・LLM\n活用'}
           </ServiceSeal>
         </span>
         <div className={styles.caseImage}>
@@ -281,8 +283,16 @@ export function CaseCard({ item }: { item: CaseStudy }) {
           />
         </div>
         <div className={styles.caseText}>
-          <p>代表者のプロジェクト経験</p>
-          <h2>{item.title}</h2>
+          <p>{item.client ? item.client.location : '代表者のプロジェクト経験'}</p>
+          <h2>
+            {item.titleLines
+              ? item.titleLines.map((line) => (
+                  <span className={styles.caseTitleLine} key={line}>
+                    {line}
+                  </span>
+                ))
+              : item.title}
+          </h2>
           <span className={styles.cardArrow}>
             <Arrow />
           </span>

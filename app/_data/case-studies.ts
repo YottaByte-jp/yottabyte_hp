@@ -1,19 +1,21 @@
 export type CaseStudy = {
   id: string;
-  category: 'development' | 'automation' | 'ai';
+  category: 'development' | 'automation' | 'ai' | 'website';
   title: string;
+  titleLines?: readonly string[];
   image: string;
   imageAlt: string;
   body: string;
   sections: { title: string; body: string }[];
   scope: string[];
   technologies: string[];
-  diagram: string;
-  diagramAlt: string;
+  diagram?: string;
+  diagramAlt?: string;
+  client?: { name: string; location: string; website: string };
 };
 
-// Based on the representative's project experience, not corporate contract claims.
-// Client/product names, contract types and periods are intentionally omitted.
+// Historical development projects are based on the representative's experience.
+// Named website projects use publicly shared portfolio information; contract periods are omitted.
 export const caseStudies: CaseStudy[] = [
   {
     id: 'subscription-platform',
@@ -210,5 +212,57 @@ export const caseStudies: CaseStudy[] = [
     technologies: ['Python', 'Flask', 'Firestore', 'Google Cloud', '外部API', '生成AI'],
     diagram: '/illustrations/cases/healthcare-api-flow.svg',
     diagramAlt: '外部データとデータベースを利用するAPIサービスの保守・改善範囲を整理した概念図',
+  },
+  {
+    id: 'neo-website',
+    category: 'website',
+    title: '横須賀・株式会社Neoのホームページ制作',
+    titleLines: ['横須賀・株式会社Neoの', 'ホームページ制作'],
+    image: '/images/cases/neo-website-desktop.jpg',
+    imageAlt: '株式会社Neoのホームページ。会社のメッセージと横須賀の街並みを掲載したトップページ。',
+    client: {
+      name: '株式会社Neo',
+      location: '神奈川県横須賀市',
+      website: 'https://neo-inc.jp/',
+    },
+    body: '神奈川県横須賀市を拠点に、大規模修繕工事・建物調査診断・内装リフォームを行う株式会社Neoのコーポレートサイトを制作しました。事業内容、会社情報、施工実績、採用情報、お問い合わせを一つのサイトにまとめ、会社を知りたい人が必要な情報へ進める構成にしています。',
+    sections: [
+      {
+        title: '何をしている会社か、最初の画面から伝える',
+        body: 'トップページでは「確かな仕事を、地域の安心へ。」というメッセージと街並みの写真で、会社の姿勢と地域とのつながりを表現しています。大規模修繕工事・建物調査診断・内装リフォームの事業内容を整理し、それぞれの案内へ進めるようにしました。',
+      },
+      {
+        title: '会社の情報を、探しやすい構成に',
+        body: '企業情報、事業内容、実績紹介、お知らせを分けて掲載し、見たい情報をメニューから選べる構成にしています。工事を検討している人にも、会社について知りたい人にも、必要な情報が届くことを大切にしました。',
+      },
+      {
+        title: '事業の紹介から、お問い合わせ・採用情報へ',
+        body: '事業内容を読んだ人が相談へ進めるよう、お問い合わせへの導線を用意しています。採用情報への入口も設け、工事のご相談と採用のそれぞれの目的で利用できるホームページにまとめました。',
+      },
+      {
+        title: '公開後の更新と問い合わせ対応を支える',
+        body: 'お知らせと実績紹介はStudio CMSで更新できる構成にしています。お問い合わせはStudioフォームで受け付け、reCAPTCHA v3で迷惑送信に対策。Google Apps ScriptのMailAppで受付メールを自動返信し、Google Analytics 4でお問い合わせ完了を計測する仕組みも用意しました。',
+      },
+    ],
+    scope: [
+      '掲載情報とページ構成の整理',
+      'コーポレートサイトのデザイン・制作',
+      'スマートフォンに対応したレイアウト',
+      '企業情報・事業内容・実績紹介・お知らせの構成',
+      'お問い合わせ・採用情報への導線設計',
+      'Studio CMSによるお知らせ・実績紹介の更新機能',
+      'お問い合わせフォーム・reCAPTCHA v3の設定',
+      'Google Apps Scriptによる受付メールの自動返信',
+      'アクセス解析・お問い合わせ完了の計測設定',
+      '独自ドメイン・DNSの設定',
+    ],
+    technologies: [
+      'Studio（CMS・フォーム）',
+      'Google Apps Script（MailApp）',
+      'Google Analytics 4',
+      'Studioアナリティクス',
+      'Google reCAPTCHA v3',
+      'XServer Domain',
+    ],
   },
 ];

@@ -1,6 +1,10 @@
 import type { CaseStudy } from '@/app/_data/case-studies';
 
 const artwork: Record<string, { src: string; alt: string }> = {
+  'neo-website': {
+    src: '/illustrations/shonan-cases/neo-website.svg',
+    alt: '横須賀の街並みを伝えるホームページとスマートフォンを、制作する人物とともに描いた線画イラスト',
+  },
   'subscription-platform': {
     src: '/illustrations/shonan-cases/subscription-platform.svg',
     alt: '学習画面と決済カードを、利用する人物とともに描いた線画イラスト',

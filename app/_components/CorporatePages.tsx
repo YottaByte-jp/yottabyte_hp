@@ -537,12 +537,14 @@ function ArticlePage({ kind, id }: { kind: 'case' | 'news'; id: string }) {
               </ul>
               <h3>使用技術</h3>
               <p>{caseStudy.technologies.join(' / ')}</p>
-              <Photo
-                src={caseStudy.diagram}
-                alt={caseStudy.diagramAlt}
-                className="article-photo"
-                fit="contain"
-              />
+              {caseStudy.diagram ? (
+                <Photo
+                  src={caseStudy.diagram}
+                  alt={caseStudy.diagramAlt ?? ''}
+                  className="article-photo"
+                  fit="contain"
+                />
+              ) : null}
             </>
           ) : (
             <p>詳しいご相談は、お問い合わせページからご連絡ください。</p>
