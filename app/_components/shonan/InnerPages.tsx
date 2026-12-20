@@ -8,6 +8,7 @@ import { CoastIllustration } from './CoastIllustration';
 import { caseArtwork } from './caseArtwork';
 import { blogPosts } from '@/app/_data/blog';
 import { blogPreviewPosts } from '@/app/_data/blog-preview';
+import { publications } from '@/app/_data/publications';
 import { BlogArticle, BlogList } from './BlogPages';
 import { ITPerson } from './ScrollScenery';
 import {
@@ -397,6 +398,52 @@ function Solutions() {
   );
 }
 
+function Publications() {
+  return (
+    <section
+      className={`${styles.paper} ${styles.publications}`}
+      id="publications"
+      aria-label="代表の著書"
+      data-inner-section
+      data-inner-panel
+    >
+      <CenterTitle jp="代表の著書" en="PUBLICATIONS" />
+      <div className={styles.publicationGrid}>
+        {publications.map((book) => (
+          <article key={book.id} data-inner-part>
+            <a
+              className={styles.publicationCard}
+              href={book.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`『${book.title}』をAmazonで見る（新しいタブで開く）`}
+            >
+              <div className={styles.publicationCover}>
+                <Image
+                  src={book.cover}
+                  alt={`『${book.title}』の書影`}
+                  width={940}
+                  height={1500}
+                  sizes="(max-width:967px) 160px, (max-width:1357px) 14vw, 190px"
+                />
+              </div>
+              <div className={styles.publicationContent}>
+                <time dateTime={book.publishedAt}>{book.publishedLabel}</time>
+                <h3>{book.title}</h3>
+                <p>{book.description}</p>
+                <span className={`${styles.textLink} ${styles.publicationLink}`}>
+                  Amazonで見る
+                  <Arrow />
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Company() {
   const facts = [
     ['会社名', company.name],
@@ -407,7 +454,26 @@ function Company() {
   ];
   return (
     <GreenLandscape>
-      <section className={styles.paper} data-inner-section data-inner-panel>
+      <nav className={styles.companyNavigation} aria-label="会社情報のページ内ナビゲーション">
+        {[
+          ['company-profile', '会社概要'],
+          ['company-message', '代表紹介'],
+          ['publications', '代表の著書'],
+        ].map(([id, label]) => (
+          <a key={id} href={`#${id}`}>
+            {label}
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </a>
+        ))}
+      </nav>
+      <section
+        className={`${styles.paper} ${styles.companySectionAnchor}`}
+        id="company-profile"
+        data-inner-section
+        data-inner-panel
+      >
         <CenterTitle jp="会社情報" en="CORPORATE PROFILE" />
         <table className={styles.profile}>
           <tbody>
@@ -458,7 +524,12 @@ function Company() {
           </div>
         </div>
       </section>
-      <section className={styles.paper} data-inner-section data-inner-panel>
+      <section
+        className={`${styles.paper} ${styles.companySectionAnchor}`}
+        id="company-message"
+        data-inner-section
+        data-inner-panel
+      >
         <div className={styles.message}>
           <div>
             <p className={styles.eyebrow}>MESSAGE</p>
@@ -495,6 +566,7 @@ function Company() {
           </div>
         </div>
       </section>
+      <Publications />
       <section className={styles.paper} data-inner-section data-inner-panel>
         <CenterTitle jp="私たちが大切にすること" en="OUR VALUE" />
         <div className={styles.valueCards}>
@@ -756,12 +828,27 @@ function NewsArticle({ id }: { id: string }) {
             {item.title}
           </h2>
           <figure data-inner-image>
-            <Image
-              src={item.heroImage?.src ?? photos.companyCoast}
-              alt={item.heroImage?.alt ?? '湘南の海辺の風景'}
-              width={item.heroImage?.width ?? 1200}
-              height={item.heroImage?.height ?? 800}
-            />
+            {item.hero === 'publications' ? (
+              <div className={styles.publicationNewsCovers}>
+                {publications.map((book) => (
+                  <Image
+                    key={book.id}
+                    src={book.cover}
+                    alt={`『${book.title}』の書影`}
+                    width={940}
+                    height={1500}
+                    sizes="(max-width:967px) 28vw, 170px"
+                  />
+                ))}
+              </div>
+            ) : (
+              <Image
+                src={item.heroImage?.src ?? photos.companyCoast}
+                alt={item.heroImage?.alt ?? '湘南の海辺の風景'}
+                width={item.heroImage?.width ?? 1200}
+                height={item.heroImage?.height ?? 800}
+              />
+            )}
           </figure>
           <div className={styles.articleBody} data-inner-copy>
             <p>{item.body}</p>

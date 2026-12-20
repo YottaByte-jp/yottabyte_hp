@@ -123,10 +123,20 @@ type NewsItem = {
   title: string;
   body: string;
   link?: { href: string; label: string };
+  hero?: 'publications';
   heroImage?: { src: string; alt: string; width: number; height: number };
 };
 
 export const news: NewsItem[] = [
+  {
+    id: 'representative-books',
+    date: '2026.12.20',
+    category: 'news',
+    title: '代表・加藤獅の著書をご紹介します',
+    body: '代表・加藤獅の著書『AIに奪われる仕事』『16歳の高校生がIT企業のエンジニアになった話』を、会社情報ページに掲載しました。AIと仕事の関わりや、知識ゼロからプログラミングを学びエンジニアになるまでの歩みをまとめた2冊です。書影や内容の紹介、購入先は、代表の著書欄からご覧いただけます。',
+    link: { href: '/company/#publications', label: '代表の著書を見る' },
+    hero: 'publications',
+  },
   {
     id: 'neo-website-case',
     date: '2026.12.14',
