@@ -30,15 +30,22 @@ export function ShonanFooter() {
             <a href={`mailto:${company.email}`}>{company.email}</a>
           </address>
           <nav aria-label="フッターナビゲーション">
-            <Link href="/service/">事業紹介</Link>
-            <Link href="/service/development/">システム・AI開発</Link>
-            <Link href="/service/website/">HP制作</Link>
-            <Link href="/features/">特徴と強み</Link>
-            <Link href="/solutions/">支援領域</Link>
-            <Link href="/case/">対応事例</Link>
-            <Link href="/blog/">ブログ</Link>
-            <Link href="/company/">会社情報</Link>
-            <Link href="/news/">お知らせ</Link>
+            <div className={styles.footerLinkGroup}>
+              <Link href="/service/">事業紹介</Link>
+              <Link href="/service/development/">システム・AI開発</Link>
+              <Link href="/service/website/">HP制作</Link>
+            </div>
+            <div className={styles.footerLinkGroup}>
+              <Link href="/features/">特徴と強み</Link>
+              <Link href="/solutions/">支援領域</Link>
+              <Link href="/case/">対応事例</Link>
+              <Link href="/blog/">ブログ</Link>
+            </div>
+            <div className={styles.footerLinkGroup}>
+              <Link href="/company/">会社情報</Link>
+              <Link href="/company/#publications">代表の著書</Link>
+              <Link href="/news/">お知らせ</Link>
+            </div>
           </nav>
         </div>
         <div className={styles.footerSocial}>

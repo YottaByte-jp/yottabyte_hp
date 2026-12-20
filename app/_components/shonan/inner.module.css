@@ -1026,6 +1026,42 @@
   width: 10vw;
   height: 9vw;
 }
+.companyNavigation {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 22px);
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+.companyNavigation a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(16px, 1.7vw, 26px);
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  background: var(--cream);
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 700;
+}
+.companyNavigation a:hover {
+  color: var(--orange);
+  background: #ffebdd;
+}
+.companyNavigation a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.companyNavigation svg {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+.companySectionAnchor,
+.publications {
+  scroll-margin-top: max(110px, 9vw);
+}
 .profile {
   border-collapse: separate;
   border-spacing: 5px;
@@ -1107,6 +1143,75 @@
   text-align: right;
   font-weight: 700;
   color: var(--ink) !important;
+}
+.publicationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vw;
+}
+.publicationGrid > article {
+  display: flex;
+  min-width: 0;
+}
+.publicationCard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #252525;
+  border-radius: 18px;
+  background: #fff;
+}
+.publicationCard:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+.publicationCover {
+  display: grid;
+  place-items: center;
+  padding: clamp(25px, 3vw, 45px);
+  border-bottom: 1px solid #252525;
+  background: #eefbff;
+}
+.publicationCover img {
+  display: block;
+  width: clamp(130px, 14vw, 190px);
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #252525;
+  box-shadow: 5px 5px 0 #bfdccd;
+}
+.publicationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2.5vw, 40px);
+}
+.publicationContent time {
+  color: #57772b;
+  font-size: clamp(12px, 0.9vw, 14px);
+  letter-spacing: 0.04em;
+}
+.publicationContent h3 {
+  margin: 0.7em 0;
+  font-size: clamp(21px, 1.85vw, 30px);
+  font-weight: 900;
+  line-height: 1.7;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.publicationContent p {
+  margin: 0 0 1.8em;
+  color: #484848;
+  font-size: clamp(14px, 1.12vw, 18px);
+  line-height: 2;
+}
+.publicationLink {
+  margin-top: auto;
+  font-size: clamp(14px, 1.05vw, 17px);
+}
+.publicationCard:hover .publicationLink {
+  color: var(--orange);
 }
 .valueCards {
   display: grid;
@@ -1433,6 +1538,26 @@
 }
 .newsArticle > figure img {
   border-radius: 0;
+}
+.publicationNewsCovers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(24px, 3vw, 44px);
+  border: 1px solid var(--ink);
+  border-radius: 18px;
+  background: #eefbff;
+}
+.newsArticle .publicationNewsCovers img {
+  display: block;
+  width: 40%;
+  max-width: 170px;
+  height: auto;
+  aspect-ratio: 940 / 1500;
+  object-fit: contain;
+  border: 1px solid var(--ink);
+  box-shadow: 5px 5px 0 #bfdccd;
 }
 .newsArticle .articleBody {
   padding: 0 3.4vw 2.5vw;
@@ -2471,6 +2596,18 @@
     width: 20vw;
     height: 17vw;
   }
+  .companyNavigation a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 8px;
+    font-size: 12px;
+  }
+  .companyNavigation svg {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
   .profile {
     border-spacing: 0;
     display: block;
@@ -2521,6 +2658,22 @@
   }
   .message img {
     aspect-ratio: 1.1;
+  }
+  .publicationGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .publicationCover {
+    padding: 28px;
+  }
+  .publicationCover img {
+    width: 160px;
+  }
+  .publicationContent {
+    padding: 24px;
+  }
+  .publicationContent h3 {
+    font-size: 22px;
   }
   .valueCards {
     grid-template-columns: 1fr;
